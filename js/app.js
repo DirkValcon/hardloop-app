@@ -114,7 +114,7 @@ function zetSyncStatus(stand) {
   if (el) el.outerHTML = syncStatusHtml(syncStatus);
 }
 async function sync() {
-  if (!gebruiker) return false;
+  if (!gebruiker || gebruiker.lokaal) return false;
   if (bezig) return bezig;
   zetSyncStatus('bezig');
   bezig = synchroniseer(localStorage, accountGegevens(gebruiker.id), gebruiker.id)
@@ -145,7 +145,7 @@ async function afmelden() {
 
 export async function start() {
   gebruiker = await huidigeGebruiker();
-  if (!gebruiker) return toonInloggen(root);
+  if (!gebruiker) return toonInloggen(root, { lokaalVerder: start });
   if (isEersteKeer(localStorage, gebruiker.id) && !laadProfiel(localStorage)) {
     // Leeg apparaat: eerst je account ophalen, anders begint een lege laptop met de onboarding.
     // Lukt dat niet snel (geen of traag internet), dan gewoon verder met wat er hier staat.

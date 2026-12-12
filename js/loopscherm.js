@@ -378,7 +378,8 @@ export function toonLoopscherm(root, training, { opslag = localStorage, profiel,
     const afstandKm = Math.round(t.afstandKm * 100) / 100;
     opruimen();
     document.body.classList.remove('loopmodus');
-    const samenvatting = { ...(volgnummer ?? {}) };
+    // Begin en eind van de training, voor het ophalen van je Watch-gegevens.
+    const samenvatting = { ...(volgnummer ?? {}), beginMs: speler.gestartOp, eindMs: Date.now() };
     root.innerHTML = `
       <section class="loop loop-klaar" data-test="loopscherm">
         <div class="klaar-kop${gestopt ? ' is-gestopt' : ''}" aria-hidden="true">${gestopt ? '■' : '✓'}</div>

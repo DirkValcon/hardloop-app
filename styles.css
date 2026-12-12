@@ -548,3 +548,10 @@ button.is-gevaar { background: var(--fout); color: #fff; box-shadow: none; }
 .dagknop.is-gekozen { background: var(--accent); color: #fff; }
 .dagknop.is-gekozen small { color: #fff; }
 .vakantie .primair.klein { margin-top: 10px; }
+
+/* Apple Watch-gegevens op het afrondscherm */
+.watch-blok { margin-top: 12px; }
+.watch-knoppen { display: flex; gap: 8px; }
+.watch-knoppen > :first-child { flex: 1; text-align: center; }
+.watch-plakveld { margin-top: 8px; }
+.watch-blok .hint { margin-top: 6px; }
