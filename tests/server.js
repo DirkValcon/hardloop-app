@@ -11,7 +11,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 export function startServer(port = 0) {
   const server = createServer(async (req, res) => {
     const pad = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
-    const bestand = join(ROOT, pad.endsWith('/') ? pad + 'index.html' : pad);
+    // Op Windows maakt normalize van "/" een "\\", dus beide als map behandelen.
+    const bestand = join(ROOT, /[/\\]$/.test(pad) ? pad + 'index.html' : pad);
     try {
       const inhoud = await readFile(bestand);
       res.writeHead(200, { 'content-type': TYPES[extname(bestand)] ?? 'application/octet-stream' });

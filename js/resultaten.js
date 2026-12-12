@@ -31,12 +31,15 @@ export function valideerResultaat({ afstandKm, duurMin, kcal }) {
   return fouten;
 }
 
-export function markeerGedaan(opslag, training, { afstandKm, duurMin, kcal, waar }, vandaag) {
+export function markeerGedaan(opslag, training, { afstandKm, duurMin, kcal, waar, hartslagGem, hartslagMax }, vandaag) {
   const r = laadResultaten(opslag);
   r[training.id] = {
     status: 'gedaan', datum: vandaag, gepland: training.datum, type: training.type, naam: training.naam,
     afstandKm: Math.round(afstandKm * 100) / 100, duurSec: Math.round(duurMin * 60), kcal: Math.round(kcal),
     ...(waar === 'buiten' ? { waar } : {}),
+    // Van de Apple Watch (optioneel).
+    ...(hartslagGem ? { hartslagGem: Math.round(hartslagGem) } : {}),
+    ...(hartslagMax ? { hartslagMax: Math.round(hartslagMax) } : {}),
   };
   return bewaar(opslag, r);
 }
